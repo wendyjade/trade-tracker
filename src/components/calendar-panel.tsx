@@ -36,14 +36,16 @@ export function CalendarPanel({ days, monthLabel }: { days: CalendarDay[]; month
         {days.map((day, index) => {
           const content = (
             <>
-              <span>{day.day}</span>
-              {day.currency ? <strong>{day.currency}</strong> : null}
-              {day.caption ? <small className="day-caption">{day.caption}</small> : null}
+              <span className="day-number">{day.day}</span>
+              <div className="day-body">
+                {day.currency ? <strong className="day-value">{day.currency}</strong> : <strong className="day-value muted">—</strong>}
+                {day.caption ? <small className="day-caption">{day.caption}</small> : null}
+              </div>
             </>
           );
 
           return (
-            <div key={`${day.day}-${index}`} onClick={() => setSelectedDate(day.dateKey ?? null)}>
+            <div className="calendar-cell" key={`${day.day}-${index}`} onClick={() => setSelectedDate(day.dateKey ?? null)}>
               {day.dateKey ? (
                 <Link
                   className={`day-card ${day.status} ${day.active ? "active" : ""} ${day.dateKey === selectedDate ? "selected" : ""}`}
