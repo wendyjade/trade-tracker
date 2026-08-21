@@ -1,0 +1,9 @@
+.next/
+node_modules/
+.env
+.env.local
+data/day-journals.json
+data/import-store.json
+dist/
+coverage/
+*.log
